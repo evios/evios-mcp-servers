@@ -2,7 +2,7 @@
 
 Official directory, documentation, and MCP Registry manifests (`server.json`) for the **hosted Streamable HTTP Model Context Protocol (MCP) servers** operated by **[Evios Apps](https://evios.app)**.
 
-All 6 endpoints run natively on Cloudflare Workers with:
+All 7 endpoints run natively on Cloudflare Workers with:
 - **Streamable HTTP transport** (no local install, no Docker, no `npx` process)
 - **Public MCP discovery** (`initialize` & `tools/list` work immediately with zero auth, plus SEP-1649 `/.well-known/mcp/server-card.json`, RFC 9727 `/.well-known/api-catalog`, `/SKILL.md`, and `/auth.md`)
 - **Scoped Bearer API keys** generated inside each app (`https://<app>.evios.app/app`) with free starter credits on sign-in
@@ -19,6 +19,7 @@ All 6 endpoints run natively on Cloudflare Workers with:
 | **[MCPGateway](https://mcpgateway.evios.app)** | Developer Tools & Infrastructure | `https://mcpgateway.evios.app/mcp` | 2 tools | [Server Card](https://mcpgateway.evios.app/.well-known/mcp/server-card.json) · [SKILL.md](https://mcpgateway.evios.app/SKILL.md) · [Auth](https://mcpgateway.evios.app/auth.md) |
 | **[PDFtoJSON](https://pdftojson.evios.app)** | Document Extraction & Finance | `https://pdftojson.evios.app/mcp` | 3 tools | [Server Card](https://pdftojson.evios.app/.well-known/mcp/server-card.json) · [SKILL.md](https://pdftojson.evios.app/SKILL.md) · [Auth](https://pdftojson.evios.app/auth.md) |
 | **[CiteCheck](https://citecheck.evios.app)** | Research & Verification | `https://citecheck.evios.app/mcp` | 2 tools | [Server Card](https://citecheck.evios.app/.well-known/mcp/server-card.json) · [SKILL.md](https://citecheck.evios.app/SKILL.md) · [Auth](https://citecheck.evios.app/auth.md) |
+| **[CNC Quote](https://cnc-quote.evios.app)** | Manufacturing & CNC | `https://cnc-quote.evios.app/mcp` | 5 tools | [Server Card](https://cnc-quote.evios.app/.well-known/mcp/server-card.json) · [SKILL.md](https://cnc-quote.evios.app/SKILL.md) · [Auth](https://cnc-quote.evios.app/auth.md) |
 
 ---
 
@@ -33,11 +34,12 @@ claude mcp add --transport http agent-inbox https://agentinbox.evios.app/mcp
 claude mcp add --transport http mcp-gateway https://mcpgateway.evios.app/mcp
 claude mcp add --transport http pdf-to-json https://pdftojson.evios.app/mcp
 claude mcp add --transport http cite-check https://citecheck.evios.app/mcp
+claude mcp add --transport http cnc-quote https://cnc-quote.evios.app/mcp
 ```
 
 ### Cursor / VS Code / `mcp.json`
 
-See [`mcp.json`](mcp.json) for all 6 servers, or add any individual server:
+See [`mcp.json`](mcp.json) for all 7 servers, or add any individual server:
 
 ```json
 {
@@ -152,6 +154,22 @@ Deterministic academic citation verifier & retraction detector across OpenAlex, 
 | --- | --- |
 | `verify_citations` | Extract and deterministically verify up to 40 citations against OpenAlex, Crossref, arXiv, and PubMed. |
 | `export_fixed_bibtex` | Export corrected canonical BibTeX entries for a completed citation check. |
+
+### [CNC Quote](https://cnc-quote.evios.app) (`https://cnc-quote.evios.app/mcp`)
+
+CNC cycle-time, stock weight, and multi-quantity cost calculator plus AI 2D drawing GD&T/DFM extractor for 3-axis/5-axis milling and 2-axis/mill-turn job shops.
+
+- **Manifest:** [`servers/cnc-quote/server.json`](servers/cnc-quote/server.json)
+- **MCP Server Card (SEP-1649):** https://cnc-quote.evios.app/.well-known/mcp/server-card.json
+- **Auth & API Keys:** https://cnc-quote.evios.app/auth.md
+
+| Tool | Description |
+| --- | --- |
+| `estimate_cnc_quote_math` | Free public deterministic CNC cycle-time, stock weight, buy-to-fly, and multi-quantity unit pricing calculator across 12 alloys (0 credits, no API key required). |
+| `analyze_cnc_rfq` | Extract alloy, tightest GD&T tolerances, surface finish, tapped holes/hardware, outside finishing processes, DFM risks, and buyer clarification questions from 2D drawing notes and optional STEP metrics. |
+| `list_quotes` | List saved CNC RFQ quotes for the authenticated shop account. |
+| `get_shop_rates` | Retrieve the authenticated shop's saved hourly machine rates, setup minutes, material markup, tool wear, and target margin. |
+| `update_shop_rates` | Save custom 3-axis, 5-axis, lathe, and programming hourly rates plus setup and margin defaults. |
 
 ---
 

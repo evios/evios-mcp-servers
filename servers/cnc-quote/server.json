@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.evios/cnc-quote",
+  "title": "CNC Quote MCP Server",
+  "description": "CNC cycle-time calculator & 2D drawing GD&T/DFM extractor for milling and turning job shops.",
+  "version": "1.0.0",
+  "websiteUrl": "https://cnc-quote.evios.app",
+  "repository": {
+    "url": "https://github.com/evios/evios-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/cnc-quote"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cnc-quote.evios.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key generated in https://cnc-quote.evios.app/app (optional for initialize, tools/list, and estimate_cnc_quote_math)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": [
+        "engineering",
+        "manufacturing",
+        "productivity"
+      ],
+      "keywords": [
+        "cnc",
+        "machining",
+        "quoting",
+        "dfm",
+        "cycle-time",
+        "cad",
+        "step",
+        "gdt",
+        "milling",
+        "turning",
+        "mcp"
+      ],
+      "serverCardUrl": "https://cnc-quote.evios.app/.well-known/mcp/server-card.json",
+      "authDocsUrl": "https://cnc-quote.evios.app/auth.md",
+      "skillUrl": "https://cnc-quote.evios.app/SKILL.md"
+    }
+  }
+}

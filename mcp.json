@@ -41,6 +41,13 @@
       "headers": {
         "Authorization": "Bearer ${CITE_CHECK_API_KEY}"
       }
+    },
+    "cnc-quote": {
+      "type": "http",
+      "url": "https://cnc-quote.evios.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CNC_QUOTE_API_KEY}"
+      }
     }
   }
 }

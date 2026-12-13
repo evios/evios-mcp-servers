@@ -2,6 +2,11 @@ name: Publish to Official MCP Registry
 
 on:
   workflow_dispatch:
+    inputs:
+      server:
+        description: "Optional single server folder slug (e.g. cnc-quote); leave blank to publish any unpublished servers"
+        required: false
+        default: ""
 
 jobs:
   publish:
@@ -20,11 +25,25 @@ jobs:
       - name: Authenticate via GitHub OIDC
         run: mcp-publisher login github-oidc
 
-      - name: Validate and publish all 6 Evios MCP servers
+      - name: Validate and publish Evios MCP servers
+        env:
+          TARGET_SERVER: ${{ github.event.inputs.server }}
         run: |
-          for f in servers/*/server.json; do
+          if [ -n "$TARGET_SERVER" ]; then
+            FILES="servers/$TARGET_SERVER/server.json"
+          else
+            FILES="servers/*/server.json"
+          fi
+          for f in $FILES; do
             echo "=== Validating $f ==="
             mcp-publisher validate "$f"
+            name=$(jq -r '.name' "$f")
+            ver=$(jq -r '.version' "$f")
+            enc_name=$(jq -rn --arg v "$name" '$v|@uri')
+            if curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers/${enc_name}/versions/${ver}" >/dev/null 2>&1; then
+              echo "Already published ${name}@${ver}; skipping."
+              continue
+            fi
             echo "=== Publishing $f ==="
             mcp-publisher publish "$f"
           done
