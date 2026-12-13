@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "sign-check": {
+      "type": "http",
+      "url": "https://signcheck.evios.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SIGN_CHECK_API_KEY}"
+      }
+    },
+    "vibe-security": {
+      "type": "http",
+      "url": "https://vibesecurity.evios.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${VIBE_SECURITY_API_KEY}"
+      }
+    },
+    "agent-inbox": {
+      "type": "http",
+      "url": "https://agentinbox.evios.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AGENT_INBOX_API_KEY}"
+      }
+    },
+    "mcp-gateway": {
+      "type": "http",
+      "url": "https://mcpgateway.evios.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GATEWAY_API_KEY}"
+      }
+    },
+    "pdf-to-json": {
+      "type": "http",
+      "url": "https://pdftojson.evios.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PDF_TO_JSON_API_KEY}"
+      }
+    },
+    "cite-check": {
+      "type": "http",
+      "url": "https://citecheck.evios.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CITE_CHECK_API_KEY}"
+      }
+    }
+  }
+}

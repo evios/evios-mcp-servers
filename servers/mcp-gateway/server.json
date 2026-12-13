@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.evios/mcp-gateway",
+  "title": "MCPGateway MCP Server",
+  "description": "Hosted multi-server MCP edge proxy with Read-Only Guardrails, inline PII/secret redaction, token pruning, and audit logs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mcpgateway.evios.app",
+  "repository": {
+    "url": "https://github.com/evios/evios-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/mcp-gateway"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcpgateway.evios.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key generated in https://mcpgateway.evios.app/app (optional for initialize and tools/list)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": [
+        "developer-tools",
+        "security",
+        "api-integration"
+      ],
+      "keywords": [
+        "mcp-proxy",
+        "gateway",
+        "guardrails",
+        "pii-redaction",
+        "audit-logs",
+        "mcp"
+      ],
+      "serverCardUrl": "https://mcpgateway.evios.app/.well-known/mcp/server-card.json",
+      "authDocsUrl": "https://mcpgateway.evios.app/auth.md",
+      "skillUrl": "https://mcpgateway.evios.app/SKILL.md"
+    }
+  }
+}

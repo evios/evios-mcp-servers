@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.evios/cite-check",
+  "title": "CiteCheck MCP Server",
+  "description": "Deterministic academic citation verifier & retraction detector across OpenAlex, Crossref, arXiv, and PubMed with fixed BibTeX export.",
+  "version": "1.0.0",
+  "websiteUrl": "https://citecheck.evios.app",
+  "repository": {
+    "url": "https://github.com/evios/evios-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/cite-check"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://citecheck.evios.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key generated in https://citecheck.evios.app/app (optional for initialize and tools/list)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": [
+        "research",
+        "education",
+        "verification"
+      ],
+      "keywords": [
+        "citations",
+        "doi",
+        "bibtex",
+        "openalex",
+        "crossref",
+        "arxiv",
+        "pubmed",
+        "fact-check",
+        "mcp"
+      ],
+      "serverCardUrl": "https://citecheck.evios.app/.well-known/mcp/server-card.json",
+      "authDocsUrl": "https://citecheck.evios.app/auth.md",
+      "skillUrl": "https://citecheck.evios.app/SKILL.md"
+    }
+  }
+}

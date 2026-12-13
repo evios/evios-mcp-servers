@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.evios/agent-inbox",
+  "title": "AgentInbox MCP Server",
+  "description": "Disposable receive-only email inboxes and HTTP webhook catchers with server-side /wait long-polling and OTP extraction.",
+  "version": "1.0.0",
+  "websiteUrl": "https://agentinbox.evios.app",
+  "repository": {
+    "url": "https://github.com/evios/evios-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/agent-inbox"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agentinbox.evios.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key generated in https://agentinbox.evios.app/app (optional for initialize and tools/list)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": [
+        "developer-tools",
+        "testing",
+        "communication"
+      ],
+      "keywords": [
+        "email",
+        "otp",
+        "webhooks",
+        "playwright",
+        "qa",
+        "testing",
+        "disposable-inbox",
+        "mcp"
+      ],
+      "serverCardUrl": "https://agentinbox.evios.app/.well-known/mcp/server-card.json",
+      "authDocsUrl": "https://agentinbox.evios.app/auth.md",
+      "skillUrl": "https://agentinbox.evios.app/SKILL.md"
+    }
+  }
+}

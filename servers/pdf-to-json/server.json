@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.evios/pdf-to-json",
+  "title": "PDFtoJSON MCP Server",
+  "description": "Strict schema-validated bank statement, invoice, and receipt extraction to verified JSON, QuickBooks CSV, and Xero CSV.",
+  "version": "1.0.0",
+  "websiteUrl": "https://pdftojson.evios.app",
+  "repository": {
+    "url": "https://github.com/evios/evios-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/pdf-to-json"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pdftojson.evios.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key generated in https://pdftojson.evios.app/app (optional for initialize and tools/list)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": [
+        "finance",
+        "document-analysis",
+        "data-extraction"
+      ],
+      "keywords": [
+        "pdf",
+        "json",
+        "invoice",
+        "bank-statement",
+        "quickbooks",
+        "xero",
+        "extraction",
+        "mcp"
+      ],
+      "serverCardUrl": "https://pdftojson.evios.app/.well-known/mcp/server-card.json",
+      "authDocsUrl": "https://pdftojson.evios.app/auth.md",
+      "skillUrl": "https://pdftojson.evios.app/SKILL.md"
+    }
+  }
+}

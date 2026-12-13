@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.evios/sign-check",
+  "title": "SignCheck MCP Server",
+  "description": "12-point agreement risk checker and modular single-language or bilingual SaaS/NDA/SOW contract builder.",
+  "version": "1.0.0",
+  "websiteUrl": "https://signcheck.evios.app",
+  "repository": {
+    "url": "https://github.com/evios/evios-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/sign-check"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://signcheck.evios.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key generated in https://signcheck.evios.app/app (optional for initialize and tools/list)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": [
+        "productivity",
+        "legal",
+        "document-analysis"
+      ],
+      "keywords": [
+        "contracts",
+        "agreements",
+        "saas",
+        "nda",
+        "redline",
+        "risk-review",
+        "mcp"
+      ],
+      "serverCardUrl": "https://signcheck.evios.app/.well-known/mcp/server-card.json",
+      "authDocsUrl": "https://signcheck.evios.app/auth.md",
+      "skillUrl": "https://signcheck.evios.app/SKILL.md"
+    }
+  }
+}
