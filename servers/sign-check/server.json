@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.evios/sign-check",
   "title": "SignCheck MCP Server",
-  "description": "12-point agreement risk checker and modular single-language or bilingual SaaS/NDA/SOW contract builder.",
+  "description": "12-point agreement risk checker and modular SaaS, NDA, freelance, and SOW contract builder.",
   "version": "1.0.0",
   "websiteUrl": "https://signcheck.evios.app",
   "repository": {
